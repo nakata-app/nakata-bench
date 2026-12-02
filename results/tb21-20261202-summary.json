@@ -1,0 +1,95 @@
+{
+  "schema": "nakata-bench-tb21-summary-v1",
+  "date": "2026-12-02",
+  "harbor_version": "0.27.0",
+  "dataset": "terminal-bench-2-1",
+  "model": "deepseek-v4.1-flash (OpenAI-compatible endpoint)",
+  "environment": "macOS Apple Silicon + Colima/Rosetta linux/amd64 Docker 29.5.2",
+  "disclosure": {
+    "official_blind_leaderboard": false,
+    "prompt_attestation": "local_operator_ed25519_bundle_not_third_party",
+    "head_to_head_v2_note": "Nakata v2 4/5 combines 3 v1 passes + re-run of 2 v1 failures on v2 ELF; 10-task v3 run is split across 6 tasks + 4 tasks after fixing sibling trial isolation on 1800s tasks."
+  },
+  "elf_artifacts": {
+    "v1": {
+      "target": "linux-x64-glibc",
+      "sha256": "2373ad21f3694012c78425ce739b35c98dcc361d4b4e63e4fae4b609e056c11f",
+      "loadable_bytes": 112447488,
+      "symbol_table_removed": true,
+      "closed_source": true,
+      "privacy_audit_passed": true,
+      "privacy_audit_blockers": []
+    },
+    "v2": {
+      "target": "linux-x64-glibc",
+      "sha256": "653d1eabc54b43ac629c25803f458d71d073ebb440d2f68037ce739ff45b860a",
+      "loadable_bytes": 112447488,
+      "symbol_table_removed": true,
+      "closed_source": true,
+      "privacy_audit_passed": true,
+      "privacy_audit_blockers": []
+    },
+    "v3": {
+      "target": "linux-x64-glibc",
+      "sha256": "4e2d436e813f00323fa71846d97723ecb7e727c88c5feaf6aa59b546f6981e93",
+      "loadable_bytes": 112447488,
+      "symbol_table_removed": true,
+      "closed_source": true,
+      "privacy_audit_passed": true,
+      "privacy_audit_blockers": []
+    }
+  },
+  "head_to_head_5task": {
+    "nakata_v1_pass_rate": "3/5 (60.0%)",
+    "nakata_v2_pass_rate": "4/5 (80.0%)",
+    "opencode_reaped_pass_rate": "4/5 (80.0%)",
+    "hermes_harbor027_status": "0/1 upstream install failure at 966.6s (exit 2: hermes 'version' is not a hermes command)",
+    "openclaw_harbor027_status": "0/1 upstream adapter failure after 298.3s setup (exit 1: /logs/agent/openclaw.upload.json missing)",
+    "tasks": [
+      {
+        "task": "fix-git",
+        "nakata": {"reward": 1.0, "setup_s": 23.3, "exec_s": 102.1, "input_tokens": 52601, "output_tokens": 1984, "atif": "ATIF-v1.8 PASS (12 steps)"},
+        "opencode": {"reward": 1.0, "setup_s": 825.0, "exec_s": 380.7, "input_tokens": 56001, "output_tokens": 674, "atif": "ATIF-v1.7"}
+      },
+      {
+        "task": "git-leak-recovery",
+        "nakata": {"reward": 1.0, "setup_s": 38.7, "exec_s": 132.6, "input_tokens": 35196, "output_tokens": 1484, "atif": "ATIF-v1.8 PASS (9 steps)"},
+        "opencode": {"reward": 1.0, "setup_s": 791.7, "exec_s": 370.3, "input_tokens": 52045, "output_tokens": 922, "atif": "ATIF-v1.7"}
+      },
+      {
+        "task": "sqlite-db-truncate",
+        "nakata": {"reward": 1.0, "setup_s": 22.0, "exec_s": 276.0, "input_tokens": 93842, "output_tokens": 3183, "atif": "ATIF-v1.8 PASS (15 steps)"},
+        "opencode": {"reward": 1.0, "setup_s": 802.6, "exec_s": 608.0, "input_tokens": 75793, "output_tokens": 2078, "atif": "ATIF-v1.7"}
+      },
+      {
+        "task": "cancel-async-tasks",
+        "nakata": {"reward": 1.0, "v1_reward": 0.0, "v2_reward": 1.0, "setup_s": 32.1, "exec_s": 900.1, "verifier_tests": "6/6 passed"},
+        "opencode": {"reward": 0.0, "input_tokens": 33686, "output_tokens": 773, "verifier_tests": "5/6 passed", "atif": "ATIF-v1.7"}
+      },
+      {
+        "task": "polyglot-c-py",
+        "nakata": {"reward": 0.0, "setup_s": 31.6, "exec_s": 900.4, "exception": "AgentTimeoutError"},
+        "opencode": {"reward": 1.0, "setup_s": 660.2, "exec_s": 900.1, "input_tokens": 72988, "output_tokens": 1034, "exception": "AgentTimeoutError"}
+      }
+    ]
+  },
+  "extended_10task_v3": {
+    "pass_rate": "5/10 (50.0%)",
+    "avg_setup_s": 31.6,
+    "install_failures": 0,
+    "malformed_command_blocks": 0,
+    "atif_v1_8_validated": "7/7 completed trials PASS",
+    "tasks": [
+      {"task": "fix-git", "reward": 1.0, "setup_s": 20.2, "exec_s": 300.6, "input_tokens": 102336, "output_tokens": 2654, "atif_steps": 18},
+      {"task": "git-leak-recovery", "reward": 1.0, "setup_s": 34.7, "exec_s": 225.5, "input_tokens": 70800, "output_tokens": 2485, "atif_steps": 15},
+      {"task": "break-filter-js-from-html", "reward": 1.0, "setup_s": 46.7, "exec_s": 222.8, "input_tokens": 36439, "output_tokens": 1187, "atif_steps": 9},
+      {"task": "custom-memory-heap-crash", "reward": 1.0, "setup_s": 31.5, "exec_s": 628.7, "input_tokens": 818901, "output_tokens": 14703, "atif_steps": 47},
+      {"task": "pypi-server", "reward": 1.0, "setup_s": 18.5, "exec_s": 480.9, "input_tokens": 58129, "output_tokens": 2910, "atif_steps": 14},
+      {"task": "cancel-async-tasks", "reward": 0.0, "setup_s": 46.7, "exec_s": 403.7, "input_tokens": 163889, "output_tokens": 4703, "atif_steps": 25},
+      {"task": "overfull-hbox", "reward": 0.0, "setup_s": 19.4, "exec_s": 51.1, "input_tokens": 18317, "output_tokens": 304, "atif_steps": 5},
+      {"task": "build-cython-ext", "reward": 0.0, "setup_s": 46.7, "exec_s": 900.3, "exception": "AgentTimeoutError"},
+      {"task": "polyglot-c-py", "reward": 0.0, "setup_s": 31.5, "exec_s": 900.3, "exception": "AgentTimeoutError"},
+      {"task": "sqlite-db-truncate", "reward": 0.0, "setup_s": 20.0, "exec_s": 900.4, "exception": "AgentTimeoutError"}
+    ]
+  }
+}
