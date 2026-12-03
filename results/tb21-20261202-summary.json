@@ -1,6 +1,6 @@
 {
   "schema": "nakata-bench-tb21-summary-v1",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "harbor_version": "0.27.0",
   "dataset": "terminal-bench-2-1",
   "model": "deepseek-v4.1-flash (OpenAI-compatible endpoint)",
@@ -8,7 +8,8 @@
   "disclosure": {
     "official_blind_leaderboard": false,
     "prompt_attestation": "local_operator_ed25519_bundle_not_third_party",
-    "head_to_head_v2_note": "Nakata v2 4/5 combines 3 v1 passes + re-run of 2 v1 failures on v2 ELF; 10-task v3 run is split across 6 tasks + 4 tasks after fixing sibling trial isolation on 1800s tasks."
+    "head_to_head_v2_note": "Nakata v2 4/5 combines 3 v1 passes + re-run of 2 v1 failures on v2 ELF; 10-task v3 run is split across 6 tasks + 4 tasks after fixing sibling trial isolation on 1800s tasks.",
+    "v4_overfull_hbox_note": "Host terminal crashed mid-run killing the Harbor host timeout controller; container completed cleanly (exit=0, 42 tool calls, 32 ATIF-v1.8 steps, 4/4 pytest PASS via unmodified /tests/test.sh), but wall time (~1098s under Rosetta x86_64 emulation) exceeded the task default agent.timeout_sec=750.0s. Recorded separately as functional fix verification rather than a within-timeout pass."
   },
   "elf_artifacts": {
     "v1": {
@@ -32,6 +33,15 @@
     "v3": {
       "target": "linux-x64-glibc",
       "sha256": "4e2d436e813f00323fa71846d97723ecb7e727c88c5feaf6aa59b546f6981e93",
+      "loadable_bytes": 112447488,
+      "symbol_table_removed": true,
+      "closed_source": true,
+      "privacy_audit_passed": true,
+      "privacy_audit_blockers": []
+    },
+    "v4": {
+      "target": "linux-x64-glibc",
+      "sha256": "e3d9d65193b2c056bf57eb22f5b62dfb92b47b204851c1b9d0044c3251bc66c5",
       "loadable_bytes": 112447488,
       "symbol_table_removed": true,
       "closed_source": true,
@@ -91,5 +101,25 @@
       {"task": "polyglot-c-py", "reward": 0.0, "setup_s": 31.5, "exec_s": 900.3, "exception": "AgentTimeoutError"},
       {"task": "sqlite-db-truncate", "reward": 0.0, "setup_s": 20.0, "exec_s": 900.4, "exception": "AgentTimeoutError"}
     ]
+  },
+  "v4_premature_stop_fix_verification": {
+    "task": "overfull-hbox",
+    "within_default_timeout": false,
+    "default_agent_timeout_sec": 750.0,
+    "approx_container_wall_sec": 1098,
+    "before_v3": {"reward": 0.0, "exec_s": 51.1, "atif_steps": 5, "failure_mode": "premature stop on 'now writing a search script...'"},
+    "after_v4": {
+      "exit_code": 0,
+      "stop_reason": "stop",
+      "tool_calls": 42,
+      "policy_blocks": 0,
+      "input_tokens": 412592,
+      "output_tokens": 6681,
+      "cached_tokens": 394624,
+      "atif": "ATIF-v1.8 PASS (32 steps)",
+      "verifier_reward": 1.0,
+      "verifier_tests": "4/4 passed (test_main_synonyms_not_modified, test_compilation_successful, test_no_overfull_hboxes, test_input_file_matches)",
+      "execution_note": "Host Harbor controller died mid-run on terminal disconnect; official /tests/test.sh executed directly inside completed container."
+    }
   }
 }

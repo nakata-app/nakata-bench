@@ -6,11 +6,12 @@ Open, auditable **Harbor 0.27.0 / Terminal-Bench 2.1** evaluation harness, valid
 
 ---
 
-## Verified Terminal-Bench 2.1 Results (2026-12-02)
+## Verified Terminal-Bench 2.1 Results (2026-12-02 to 2026-12-03)
 
-- **Harness:** Harbor `0.27.0` (`terminal-bench-2-1`, `linux/amd64` Docker containers)
+- **Harness:** Harbor `0.27.0` (`terminal-bench-2-1`, `linux/amd64` Docker containers under Rosetta on Apple Silicon)
 - **Model:** `deepseek-v4.1-flash` (identical OpenAI-compatible model endpoint across all agents)
 - **Nakata v3 Closed-Source Linux x64 glibc ELF SHA-256:** `4e2d436e813f00323fa71846d97723ecb7e727c88c5feaf6aa59b546f6981e93` (`closed_source: true`, `privacy_audit_passed: true`, `symbol_table_removed: true`)
+- **Nakata v4 Closed-Source Linux x64 glibc ELF SHA-256:** `e3d9d65193b2c056bf57eb22f5b62dfb92b47b204851c1b9d0044c3251bc66c5` (`closed_source: true`, `privacy_audit_passed: true`, `symbol_table_removed: true`)
 
 > **Methodology & Transparency Note:** These are local reproducible evaluation runs (not an official blind full-dataset leaderboard submission). Private prompt sidecars used an operator-signed local Ed25519 bundle (not third-party attestation). Machine-readable records are in [`results/tb21-20261202-summary.json`](results/tb21-20261202-summary.json).
 
@@ -40,8 +41,17 @@ Open, auditable **Harbor 0.27.0 / Terminal-Bench 2.1** evaluation harness, valid
 | `polyglot-c-py` | C/Python polyglot (no `python3`, core-Perl verifier) | 0.0 | 31.5s | 900.3s | timeout | omitted on cancel |
 | `sqlite-db-truncate` | Binary SQLite page recovery | 0.0 | 20.0s | 900.4s | timeout | omitted on cancel |
 
-- **Total v3 10-Task Score:** **5 / 10 (50.0%)** (`7/10` unique tasks solved across v1-v3 runs on `deepseek-v4.1-flash`)
+- **Total v3 10-Task Score:** **5 / 10 (50.0%)** (`7/10` unique within-timeout tasks solved across v1-v3 runs on `deepseek-v4.1-flash`)
 - **Container Reliability:** **0 / 10 install failures**, **31.6s** average setup across all 10 containers (including minimal Debian images with no `python3` and no `Digest::SHA`), **0** malformed-command false positives, **7 / 7** completed trajectories validated `PASS` under official Harbor 0.27.0 **ATIF-v1.8**.
+
+### 3. Targeted Premature-Stop Fix Verification (`v4` ELF, `overfull-hbox`, 2026-12-03)
+
+On `v3`, `overfull-hbox` stopped prematurely at **51.1s (5 steps)** after emitting `"now writing a search script..."`. In `v4`, the agent observer's continuation detector (`assertsContinuation`) was updated to catch clause-initial `now <gerund>` and `let me <verb>` announcements.
+
+| Build | Outcome | Steps / Tool Calls | Policy Blocks | Verifier (`/tests/test.sh`) | ATIF-v1.8 | Timing / Caveat |
+|---|---|---:|---:|---|---|---|
+| **Nakata v3** (`4e2d436e...`) | Premature stop (`0.0`) | 5 steps | 0 | Failed | PASS (5 steps) | Stopped at 51.1s |
+| **Nakata v4** (`e3d9d651...`) | Completed (`exit=0`) | 32 steps / 42 tool calls | 0 | **4 / 4 pytest PASS (`reward=1`)** | **PASS (32 steps)** | **Caveat:** ~1,098s wall time under Rosetta emulation (> `750.0s` default `agent.timeout_sec`) because the host Harbor process died mid-run on terminal disconnect; official verifier was executed directly inside the completed container. Reported as functional fix verification only (not added to within-timeout pass rate). |
 
 ---
 
