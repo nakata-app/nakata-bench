@@ -6,6 +6,7 @@ Open, auditable **Harbor 0.27.0 / Terminal-Bench 2.1** evaluation harness, valid
 
 ## Download Nakata Desktop (macOS Apple Silicon, Apple Notarized)
 
+- **Homebrew Cask:** `brew tap nakata-app/tap && brew trust nakata-app/tap && brew install --cask nakata` ([`nakata-app/homebrew-tap`](https://github.com/nakata-app/homebrew-tap))
 - **Latest Release (`v0.1.34`):** [`Nakata_0.1.34_aarch64.dmg`](https://github.com/nakata-app/nakata-releases/releases/latest/download/Nakata_0.1.34_aarch64.dmg) (`56,781,996` bytes, SHA-256 `8f59cf006c8f37f203b2d1ceaca0edd411e749182e9ee9e9d3697250c67fa8a7`, Apple Notary `Accepted` ID `2c517aef-a37a-400d-9c12-b50938f006d0`, Gatekeeper `source=Notarized Developer ID`)
 - **Release Notes & Verification:** https://github.com/nakata-app/nakata-releases/releases/latest
 
